@@ -1,12 +1,13 @@
-#BMI CALCULATOR
-#Group Members: Demafelix John Andrew, John Cen Tero, Flordelyne Panganiban, James Robin Olarte, Marc Julius Adiz
+# BMI CALCULATOR
+# Group Members: Demafelix John Andrew, Tero John Cen, Flordelyne Panganiban, Olarte James Robin, Adiz Marc Julius
 
 def get_bmi(weight, height):
-    bmi = weight / (height ** 2)
-    return bmi
+    return weight / (height ** 2)
 
 def get_category(bmi):
-    if bmi < 18.5:
+    if bmi < 16:
+        return "Severely Underweight (Possible Malnutrition)"
+    elif bmi < 18.5:
         return "Underweight"
     elif bmi < 25:
         return "Normal Weight"
@@ -20,24 +21,32 @@ def main():
 
     while True:
         try:
+            name = input("\nEnter your name: ")
+            age = int(input("Enter your age: "))
             weight = float(input("Enter your weight (kg): "))
             height = float(input("Enter your height (meters): "))
 
-            if weight <= 0 or height <= 0:
-                print("Please enter positive numbers.")
+            if age <= 0 or weight <= 0 or height <= 0:
+                print("Please enter valid positive numbers.")
                 continue
 
             bmi = get_bmi(weight, height)
-            category = get_category(bmi)
 
             print("\n===== BMI RESULT =====")
-            print(f"Your BMI: {bmi:.2f}")
-            print(f"Category: {category}")
+            print("Name:", name)
+            print("Age:", age)
+            print(f"BMI: {bmi:.2f}")
+
+            if age < 20:
+                print("Category: Requires age-specific BMI assessment.")
+            else:
+                category = get_category(bmi)
+                print("Category:", category)
 
             again = input("\nCalculate again? (yes/no): ").lower()
 
             if again != "yes":
-                print("Thank you for using BMI Calculator!")
+                print("\nThank you for using BMI Calculator!")
                 break
 
         except ValueError:
