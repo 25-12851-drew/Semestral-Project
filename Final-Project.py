@@ -1,4 +1,5 @@
 #BMI CALCULATOR
+#Group Members: Demafelix John Andrew, John Cen Tero, Flordelyne Panganiban, James Robin Olarte, Marc Julius Adiz
 
 def get_bmi(weight, height):
     bmi = weight / (height ** 2)
